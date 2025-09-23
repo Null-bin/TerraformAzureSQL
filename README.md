@@ -87,15 +87,25 @@ Crie política condicional “Bloquear Acesso SQL fora do Brasil” aplicando ao
 
 {
   "displayName": "Bloquear Acesso SQL fora do Brasil",
+  
   "state": "enabled",
+  
   "conditions": {
+  
     "users": { "includeGroups": ["<GUID do grupo de usuários SQL>"] },
+    
     "locations": { "includeLocations": ["<GUID do Named Location Brasil>"], "excludeLocations": [] }
+    
   },
+  
   "grantControls": {
+  
     "operator": "OR",
+    
     "builtInControls": ["block"]
+    
   }
+  
 }
 
 
