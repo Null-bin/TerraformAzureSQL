@@ -1,0 +1,13 @@
+{
+  "displayName": "Bloquear Acesso SQL fora do Brasil",
+  "state": "enabled",
+  "conditions": {
+    "users": { "includeGroups": ["<GUID do grupo de usuários SQL>"] },
+    "locations": { "includeLocations": ["<GUID do Named Location Brasil>"], "excludeLocations": [] },
+    "clientAppTypes": ["all"]
+  },
+  "grantControls": {
+    "operator": "OR",
+    "builtInControls": ["block"]
+  }
+}
