@@ -83,34 +83,6 @@ Configure com geolocalização ou ranges de IP.
 
 Crie política condicional “Bloquear Acesso SQL fora do Brasil” aplicando ao grupo de usuários que acessa o banco.
 
-## Exemplo (conditional-access.json):
-
-**{
-  "displayName": "Bloquear Acesso SQL fora do Brasil",
-  "state": "enabled",
-  "conditions": {
-    "users": {
-      "includeGroups": [
-        "<GUID do grupo de usuários SQL>"
-      ]
-    },
-    "locations": {
-      "includeLocations": [
-        "<GUID do Named Location Brasil>"
-      ],
-      "excludeLocations": []
-    }
-  },
-  "grantControls": {
-    "operator": "OR",
-    "builtInControls": [
-      "block"
-    ]
-  }
-}
-
-**
-
 ## Boas práticas
 
 Utilize Private Endpoint e VNet Integration para acesso interno.
