@@ -10,9 +10,13 @@ Inclui exemplo de restrição de acesso apenas para IPs do Brasil e recomendaç�
 
 azure-sql/
 │
+
 ├── main.tf # Infraestrutura SQL Azure
+
 ├── variables.tf # Variáveis parametrizáveis
+
 ├── outputs.tf # Saídas (FQDN, nome do banco)
+
 └── conditional-access.json # Exemplo de política condicional
 
 
