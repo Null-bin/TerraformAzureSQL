@@ -94,6 +94,7 @@ Crie política condicional “Bloquear Acesso SQL fora do Brasil” aplicando ao
   }
 }
 
+
 ## Boas práticas
 
 Utilize Private Endpoint e VNet Integration para acesso interno.
@@ -103,6 +104,24 @@ Armazene senhas no Azure Key Vault.
 Restrinja IPs e use NSGs para controle granular.
 
 Mantenha o Terraform state protegido (ex: backend no Azure Storage com lock no Key Vault).
+
+## Passo prático:
+
+Crie no Entra ID → Security → Conditional Access → Named Locations.
+
+Configure “Brasil” com os IPs ou geolocalização.
+
+Crie uma política “Bloquear Acesso SQL fora do Brasil” aplicando ao grupo de usuários do SQL.
+
+## 📝 Notas Importantes
+
+Instância SQL = azurerm_mssql_server + azurerm_mssql_database.
+
+Bloqueio geográfico: No nível de rede (firewall) você define ranges de IP; no nível de identidade você usa Conditional Access (Entra ID).
+
+Segurança extra: considere usar Private Endpoint + VNet Integration para evitar exposição pública.
+
+Senha: substitua por um segredo seguro (Key Vault).
 
 ## 📝 Licença
 
