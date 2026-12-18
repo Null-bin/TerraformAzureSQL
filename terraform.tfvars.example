@@ -1,0 +1,8 @@
+# Copie para terraform.tfvars e ajuste. O terraform.tfvars está no .gitignore.
+
+# Grupo do Entra ID que administra o SQL (prefira grupo a usuário individual)
+entra_admin_login     = "grp-sql-admins"
+entra_admin_object_id = "00000000-0000-0000-0000-000000000000"
+
+# Quem recebe alertas de SQL injection, brute force, acesso anômalo
+security_alert_emails = ["soc@exemplo.com.br"]
