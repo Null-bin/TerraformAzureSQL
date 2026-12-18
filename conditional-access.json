@@ -1,9 +1,18 @@
 {
-  "displayName": "Bloquear Acesso SQL fora do Brasil",
-  "state": "enabled",
+  "displayName": "Bloquear acesso ao Azure SQL fora do Brasil",
+  "state": "enabledForReportingButNotEnforced",
   "conditions": {
-    "users": { "includeGroups": ["<GUID do grupo de usuários SQL>"] },
-    "locations": { "includeLocations": ["<GUID do Named Location Brasil>"], "excludeLocations": [] },
+    "users": {
+      "includeGroups": ["<GUID do grupo de usuários SQL>"],
+      "excludeUsers": ["<GUID da conta break-glass>"]
+    },
+    "applications": {
+      "includeApplications": ["022907d3-0f1b-48f7-badc-1ba6abab6d66"]
+    },
+    "locations": {
+      "includeLocations": ["All"],
+      "excludeLocations": ["<GUID do Named Location Brasil>"]
+    },
     "clientAppTypes": ["all"]
   },
   "grantControls": {
